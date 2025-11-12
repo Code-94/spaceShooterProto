@@ -4,13 +4,15 @@
 #include <iostream>
 #include <SFML/Window.hpp>
 #include <SFML/Graphics.hpp>
+#include "Player.h"
 
 int main()
 {
     sf::RenderWindow window(sf::VideoMode({ 1920, 1080 }), "Space");
-    sf::CircleShape circle(50.f);
-    circle.setFillColor(sf::Color(128, 128, 128));
-    circle.setPosition({ 960,900 });
+    Player ship;
+    ship.setPosition({ 900,900 });
+    ship.setSpeed(700);
+
 
     while (window.isOpen())
     {
@@ -26,10 +28,11 @@ int main()
                     window.close();
             }
         }
+        ship.HandleEvent();
 
         // Rest of the main loop
-        window.clear();
-        window.draw(circle);
+        window.clear(sf::Color::Black);
+        window.draw(ship);
         window.display();
     }
 }
